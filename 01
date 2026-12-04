@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Storefront — Flex UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f5;
+      color: #1f2933;
+    }
+
+    /* Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #689f38;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .location-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #f1f8e9;
+      color: #33691e;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.9rem;
+      color: #1f2933;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cart {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background-color: #da2c49;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Category Strip */
+    .category-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background-color: #689f38;
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Promo Banner */
+    .banner {
+      background: linear-gradient(90deg, #33691e 0%, #689f38 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .banner h1 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .banner-badge {
+      background-color: #ffffff;
+      color: #33691e;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .section-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Product Flex Shelf */
+    .product-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .product-card {
+      flex: 1 1 240px;
+      max-width: 285px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discount-tag {
+      align-self: flex-start;
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .product-img-placeholder {
+      height: 120px;
+      background-color: #f8fafc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    .brand-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+
+    .pack-size {
+      font-size: 0.8rem;
+      color: #475569;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .price-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-now {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .price-mrp {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .btn-add {
+      padding: 8px 16px;
+      border: 1px solid #da2c49;
+      background-color: #ffffff;
+      color: #da2c49;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background-color: #da2c49;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand-group">
+      <a href="#" class="logo">freshbasket</a>
+      <div class="location-pill">📍 Bengaluru • 560001</div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search for atta, dal, milk, fruits..." aria-label="Search products" />
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-outline">Login / Sign Up</button>
+      <button class="btn-cart">🛒 Basket (2)</button>
+    </div>
+  </header>
+
+  <nav class="category-bar" aria-label="Categories">
+    <button class="cat-chip active">All Essentials</button>
+    <button class="cat-chip">Fruits &amp; Vegetables</button>
+    <button class="cat-chip">Atta, Rice &amp; Dal</button>
+    <button class="cat-chip">Dairy &amp; Breakfast</button>
+    <button class="cat-chip">Oils &amp; Masala</button>
+    <button class="cat-chip">Snacks &amp; Beverages</button>
+    <button class="cat-chip">Cleaning &amp; Household</button>
+  </nav>
+
+  <main class="main">
+    <section class="banner">
+      <div>
+        <h1>Daily Groceries Delivered Fast</h1>
+        <p>Fresh farm produce, staples, and pantry essentials with transparent MRP and savings.</p>
+      </div>
+      <div class="banner-badge">Save up to 25% on Staples</div>
+    </section>
+
+    <div class="section-header">
+      <h2>Best Sellers Near You</h2>
+      <span>Showing 4 items</span>
+    </div>
+
+    <section class="product-shelf">
+      <article class="product-card">
+        <div class="product-top">
+          <span class="discount-tag">18% OFF</span>
+          <div class="product-img-placeholder">🌾</div>
+          <span class="brand-name">Fresho</span>
+          <h3 class="product-title">Whole Wheat Sharbati Atta</h3>
+          <span class="pack-size">5 kg</span>
+        </div>
+        <div class="product-bottom">
+          <div class="price-group">
+            <span class="price-now">₹245</span>
+            <span class="price-mrp">₹299</span>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-top">
+          <span class="discount-tag">22% OFF</span>
+          <div class="product-img-placeholder">🫘</div>
+          <span class="brand-name">Tata Sampann</span>
+          <h3 class="product-title">Unpolished Toor Dal / Arhar Dal</h3>
+          <span class="pack-size">1 kg</span>
+        </div>
+        <div class="product-bottom">
+          <div class="price-group">
+            <span class="price-now">₹164</span>
+            <span class="price-mrp">₹210</span>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-top">
+          <span class="discount-tag">10% OFF</span>
+          <div class="product-img-placeholder">🥛</div>
+          <span class="brand-name">Nandini</span>
+          <h3 class="product-title">Toned Fresh Milk Pouch</h3>
+          <span class="pack-size">1 L</span>
+        </div>
+        <div class="product-bottom">
+          <div class="price-group">
+            <span class="price-now">₹44</span>
+            <span class="price-mrp">₹49</span>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-top">
+          <span class="discount-tag">25% OFF</span>
+          <div class="product-img-placeholder">🍅</div>
+          <span class="brand-name">Fresho</span>
+          <h3 class="product-title">Hybrid Tomatoes — Farm Fresh</h3>
+          <span class="pack-size">500 g</span>
+        </div>
+        <div class="product-bottom">
+          <div class="price-group">
+            <span class="price-now">₹24</span>
+            <span class="price-mrp">₹32</span>
+          </div>
+          <button class="btn-add">Add</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>+
